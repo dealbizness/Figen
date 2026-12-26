@@ -10,12 +10,23 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://fi-gen.com/" />
     <link rel="canonical" href="https://fi-gen.com/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <title>Fi-Gen — Global Trade. Smarter Growth.</title>
   </head>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var redirectedPath = params.get('p');
+      if (redirectedPath) {
+        var base = '/Figen';
+        var cleanPath = redirectedPath.startsWith('/') ? redirectedPath : '/' + redirectedPath;
+        window.history.replaceState(null, '', base + cleanPath);
+      }
+    })();
+  </script>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

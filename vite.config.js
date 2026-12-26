@@ -1,3 +1,10 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-export default defineConfig({ plugins: [react()], build: { sourcemap: false } });
+
+const isGitHubPages = process.env.GITHUB_PAGES === 'true';
+
+export default defineConfig({
+  base: isGitHubPages ? '/Figen/' : '/',
+  plugins: [react()],
+  build: { sourcemap: false }
+});

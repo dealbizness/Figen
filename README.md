@@ -8,7 +8,7 @@ A complete React + JavaScript website starter for Fi-Gen, built with Vite, React
 - GSAP entrance/reveal animations, scroll progress and CSS motion details.
 - Responsive layout, keyboard focus states and reduced-motion support.
 - Both business divisions: Global Trade & Logistics and B2B Growth & Digital Marketing.
-- Home, About, Services, Contact, Privacy Notice starter and nine service detail routes.
+- Home, About, Services, Contact and nine service detail routes.
 - Contact form with a Cloudflare Pages Function using Resend for email delivery.
 - SEO basics: titles/description, canonical, Open Graph metadata, robots.txt, sitemap.xml and favicon.
 - Vite production build and Cloudflare Pages deployment configuration.
@@ -75,7 +75,18 @@ git push -u origin main
 
 Replace the remote URL with your repository URL. If Git is already initialised, skip `git init` and check `git remote -v` before adding a remote.
 
-## 5. Deploy with Cloudflare Pages
+## 5. Deploy to GitHub Pages (repository URL: `/Figen/`)
+
+This repository includes `.github/workflows/deploy.yml` and a Vite base path for `https://dealbizness.github.io/Figen/`.
+
+1. Upload **all extracted project files and folders** to the repository root. Do not upload only the ZIP file.
+2. In GitHub, open **Settings → Pages**.
+3. Under **Build and deployment**, select **GitHub Actions** as the source.
+4. Push the project files to the `main` branch, or run the workflow from **Actions → Deploy Fi-Gen to GitHub Pages → Run workflow**.
+5. Wait for the workflow to complete, then open `https://dealbizness.github.io/Figen/`.
+6. Direct links to service pages use a GitHub Pages `404.html` fallback. GitHub Pages is static hosting, so the `/api/contact` Cloudflare Pages Function will not run there. To enable email delivery, deploy the same repository to Cloudflare Pages and configure the Resend environment variables.
+
+## 6. Deploy with Cloudflare Pages
 
 1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
 2. Select your GitHub repository.
@@ -89,7 +100,7 @@ Replace the remote URL with your repository URL. If Git is already initialised, 
 
 The included `public/_redirects` enables SPA route fallback for client-side routes. The `functions/` folder is automatically detected by Cloudflare Pages.
 
-## 6. Project map
+## 7. Project map
 
 ```text
 fi-gen-immersive-website/
@@ -109,7 +120,7 @@ fi-gen-immersive-website/
 └── wrangler.toml
 ```
 
-## 7. Pages and services
+## 8. Pages and services
 
 - `/` — cinematic homepage and both service divisions
 - `/about` — approach and principles
@@ -124,9 +135,8 @@ fi-gen-immersive-website/
 - `/website-development`
 - `/market-expansion`
 - `/contact`
-- `/privacy` — starter privacy notice to review before launch
 
-## 8. Before launch
+## 9. Before launch
 
 - Confirm `hello@fi-gen.com` is a working inbox or replace it with your real contact address.
 - Add your approved logo and brand assets if available.
